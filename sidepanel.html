@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gemma4 Page-to-Prompt</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body class="surface-sidepanel">
+    <main class="app-shell">
+      <section class="app">
+        <header class="hero">
+          <div class="brand-mark" aria-hidden="true">G4</div>
+          <div class="hero-copy">
+            <p class="eyebrow">Gemma 4 Utility</p>
+            <h1>Gemma4 Page-to-Prompt</h1>
+            <p>Right-click any selected text and choose “Send selected text to Gemma4 Page-to-Prompt,” or click the G4 toolbar icon to pull in the current selection.</p>
+          </div>
+        </header>
+
+        <section class="panel" aria-labelledby="selection-heading">
+          <div class="panel-heading">
+            <h2 id="selection-heading">Selected Text</h2>
+            <button id="refresh-selection" class="ghost-button" type="button" aria-label="Refresh selected text">
+              Refresh
+            </button>
+          </div>
+          <p id="selection-hint" class="hint">
+            Text sent from the page appears here. Use Refresh only if you want to recapture the current tab selection.
+          </p>
+          <div id="selection-preview" class="selection-preview" aria-live="polite"></div>
+        </section>
+
+        <section class="panel panel-modes" aria-labelledby="modes-heading">
+          <div class="panel-heading">
+            <h2 id="modes-heading">Prompt Modes</h2>
+          </div>
+          <div id="mode-grid" class="mode-grid" role="list"></div>
+        </section>
+
+        <section class="panel panel-output" aria-labelledby="prompt-heading">
+          <div class="panel-heading">
+            <h2 id="prompt-heading">Generated Prompt</h2>
+          </div>
+          <textarea
+            id="generated-prompt"
+            class="prompt-output"
+            readonly
+            aria-label="Generated prompt"
+          ></textarea>
+        </section>
+
+        <div class="actions">
+          <button id="copy-only" class="secondary-button" type="button">Copy Only</button>
+          <button id="copy-open" class="primary-button" type="button">Copy &amp; Open Gemma4</button>
+        </div>
+
+        <p id="status-message" class="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>
